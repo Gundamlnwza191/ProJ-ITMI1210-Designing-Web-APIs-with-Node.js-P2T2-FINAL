@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>เพิ่มสินค้า</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f8ff;
+            font-family: system-ui;
+        }
+
+        .card-custom {
+            background: #fff;
+            border-radius: 15px;
+            border: 1px solid #e6ecff;
+        }
+
+        h3 {
+            color: #3498ff;
+            font-weight: 700;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #e6ecff;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #3498ff;
+            box-shadow: 0 0 5px rgba(52, 152, 255, .3);
+        }
+
+        .btn-save {
+            background: #f7b500;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 25px;
+            border: none;
+            padding: 8px 20px;
+        }
+
+        .btn-back {
+            border: 2px solid #3498ff;
+            color: #3498ff;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background: #3498ff;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container mt-5">
+
+        <div class="card card-custom p-4 shadow">
+
+            <h3 class="text-center mb-4">เพิ่มสินค้าใหม่</h3>
+
+            <form action="/products/add" method="POST">
+
+                <div class="row">
+
+                    <!-- NAME -->
+                    <div class="col-md-6 mb-3">
+                        <label>ชื่อสินค้า</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+
+                    <!-- CATEGORY -->
+                    <div class="col-md-6 mb-3">
+                        <label>ประเภทสินค้า</label>
+
+                        <select name="category" class="form-select" required>
+
+                            <option value="" disabled selected>เลือกประเภทสินค้า</option>
+
+                            <option value="Coffee">Coffee</option>
+                            <option value="Tea">Tea</option>
+                            <option value="Bakery">Bakery</option>
+                            <option value="Drinks">Drinks</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="col-md-12 mb-3">
+                        <label>รายละเอียดสินค้า</label>
+                        <textarea name="description" class="form-control"></textarea>
+                    </div>
+
+                    <!-- COST -->
+                    <div class="col-md-4 mb-3">
+                        <label>ต้นทุน</label>
+                        <input type="number" name="cost" class="form-control" required>
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="col-md-4 mb-3">
+                        <label>ราคาขาย</label>
+                        <input type="number" name="price" class="form-control" required>
+                    </div>
+
+                    <!-- STOCK -->
+                    <div class="col-md-4 mb-3">
+                        <label>จำนวนสินค้า</label>
+                        <input type="number" name="stock" class="form-control">
+                    </div>
+
+                    <!-- IMAGE -->
+                    <div class="col-md-12 mb-3">
+                        <label>Image URL</label>
+                        <input type="text" name="imageUrl" class="form-control">
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+
+                    <a href="/products" class="btn btn-back">
+                        กลับ
+                    </a>
+
+                    <button type="submit" class="btn btn-save">
+                        บันทึกสินค้า
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

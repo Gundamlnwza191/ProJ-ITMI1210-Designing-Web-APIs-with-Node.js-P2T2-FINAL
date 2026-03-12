@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6fa;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+
+        .product-preview {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+
+</head>
+
+<body>
+    <%- include('navbar') %>
+
+        <div class="container mt-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-6">
+
+                    <div class="card shadow">
+
+                        <div class="card-body">
+
+                            <h3 class="mb-4 text-center">✏️ แก้ไขสินค้า</h3>
+
+                            <form action="/products/edit/<%= product._id %>" method="POST">
+
+                                <div class="mb-3">
+                                    <label class="form-label">ชื่อสินค้า</label>
+                                    <input type="text" name="name" class="form-control" value="<%= product.name %>"
+                                        required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">รายละเอียด</label>
+                                    <input type="text" name="description" class="form-control"
+                                        value="<%= product.description %>">
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">ต้นทุน</label>
+                                        <input type="number" name="cost" class="form-control"
+                                            value="<%= product.cost %>">
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">ราคา</label>
+                                        <input type="number" name="price" class="form-control"
+                                            value="<%= product.price %>">
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Stock</label>
+                                        <input type="number" name="stock" class="form-control"
+                                            value="<%= product.stock %>">
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Category</label>
+                                        <input type="text" name="category" class="form-control"
+                                            value="<%= product.category %>">
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Image URL</label>
+                                    <input type="text" name="imageUrl" class="form-control"
+                                        value="<%= product.imageUrl %>">
+                                </div>
+
+                                <div class="mb-3 text-center">
+
+                                    <img src="<%= product.imageUrl %>" class="product-preview">
+
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+
+                                    <a href="/products" class="btn btn-secondary">
+                                        ⬅ Back
+                                    </a>
+
+                                    <button class="btn btn-success">
+                                        💾 Save Changes
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+</body>
+
+</html>
